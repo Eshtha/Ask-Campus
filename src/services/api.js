@@ -1,4 +1,8 @@
-const API_URL = import.meta.env.VITE_API_URL || 'https://ask-campus-backend.onrender.com/api';
+const API_URL = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+
+if (!API_URL) {
+  throw new Error('VITE_API_URL must be configured with the backend API base URL');
+}
 
 export async function api(path, options = {}) {
   const token = localStorage.getItem('askcampus_token');
